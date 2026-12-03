@@ -63,7 +63,7 @@ nav .inner{max-width:1100px;margin:0 auto;padding:0 2rem;height:100%;display:fle
 
 /* ── Grid layout ── */
 .blog-grid-wrap{max-width:1100px;margin:0 auto;padding:3rem 2rem 5rem}
-.blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;align-items:start}
+.blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;align-items:stretch}
 
 /* ── Post card ── */
 .blog-card{background:var(--surface-1);border:1px solid var(--stroke);position:relative;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s,transform .25s;text-decoration:none;color:inherit}
@@ -95,7 +95,7 @@ nav .inner{max-width:1100px;margin:0 auto;padding:0 2rem;height:100%;display:fle
 
 /* ── Featured card (first post, full width) ── */
 .blog-card.featured{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1.1fr;min-height:280px}
-.blog-card.featured .blog-card-img-placeholder{height:100%;min-height:240px}
+.blog-card.featured .blog-card-img{height:100%;min-height:240px;object-fit:contain;object-position:center;background:var(--surface-2)}
 .blog-card.featured .blog-card-body{padding:2rem 2.2rem;justify-content:center}
 .blog-card.featured .blog-card-title{font-size:1.5rem}
 
@@ -120,7 +120,7 @@ footer{background:var(--surface-1);border-top:1px solid var(--stroke);padding:1.
 @media(max-width:768px){
   .blog-grid{grid-template-columns:1fr}
   .blog-card.featured{grid-template-columns:1fr}
-  .blog-card.featured .blog-card-img-placeholder{height:160px}
+  .blog-card.featured .blog-card-img{height:160px;min-height:160px}
 }
 @media(max-width:640px){
   .nav-links{display:none;flex-direction:column;gap:1.5rem;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:var(--surface-1);padding:2rem;border-top:1px solid var(--stroke);z-index:190}
@@ -159,10 +159,10 @@ footer{background:var(--surface-1);border-top:1px solid var(--stroke);padding:1.
 
 <div class="filter-bar">
   <div class="filter-inner">
-    <button class="filter-btn active" data-filter="all">All Posts <span class="filter-count" id="count-all">8</span></button>
-    <button class="filter-btn" data-filter="infrastructure">Research Infrastructure <span class="filter-count" id="count-infrastructure">2</span></button>
-    <button class="filter-btn" data-filter="hpc">HPC &amp; Systems <span class="filter-count" id="count-hpc">5</span></button>
-    <button class="filter-btn" data-filter="ml">Scientific ML <span class="filter-count" id="count-ml">4</span></button>
+    <button class="filter-btn active" data-filter="all">All Posts <span class="filter-count" id="count-all">9</span></button>
+    <button class="filter-btn" data-filter="infrastructure">Research Infrastructure <span class="filter-count" id="count-infrastructure">3</span></button>
+    <button class="filter-btn" data-filter="hpc">HPC &amp; Systems <span class="filter-count" id="count-hpc">7</span></button>
+    <button class="filter-btn" data-filter="ml">Scientific ML <span class="filter-count" id="count-ml">8</span></button>
     <button class="filter-btn" data-filter="energy">Energy Systems <span class="filter-count" id="count-energy">1</span></button>
   </div>
 </div>
@@ -171,7 +171,30 @@ footer{background:var(--surface-1);border-top:1px solid var(--stroke);padding:1.
   <div class="blog-grid" id="blogGrid">
 
 
-    <a href="esro-blog-post.html" class="blog-card featured reveal" data-category="infrastructure hpc">
+    <a href="scientific-correctness-blog.html" class="blog-card featured reveal" data-category="hpc ml">
+      <img src="images/Green Path to Trustworthy Computing.png" alt="Illustration contrasting code that runs successfully with scientific validity, highlighting physical consistency, numerical stability, and reproducibility" class="blog-card-img" />
+      <div class="blog-card-body">
+        <div class="blog-card-venue">Scientific ML &nbsp;&middot;&nbsp; Scientific Code Verification</div>
+        <div class="blog-card-title">The Code Ran. The Physics Was Wrong.</div>
+        <div class="blog-card-excerpt">Nineteen solver programs for one reaction-diffusion equation pass conventional checks. Twelve are scientifically broken. This v0.1 methods note introduces a benchmark for testing whether AI can spot the difference, while examining the verifier's own limits.</div>
+        <div class="tag-row">
+          <span class="tag">Scientific AI</span>
+          <span class="tag">Fisher-KPP</span>
+          <span class="tag">Code Verification</span>
+          <span class="tag">Benchmark Design</span>
+          <span class="tag gold">v0.1 Pilot</span>
+        </div>
+        <div class="blog-card-footer">
+          <span class="blog-card-meta">2026 &nbsp;&middot;&nbsp; 10 min read</span>
+          <span class="blog-card-read">
+            Read post
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </div>
+    </a>
+
+    <a href="esro-blog-post.html" class="blog-card reveal d1" data-category="infrastructure hpc">
       <div style="width:100%;height:100%;background:var(--surface-2);display:flex;align-items:stretch;">
         <img src="images/esro_titlecard.png" alt="ESRO Titlecard" class="blog-card-img" style="width:100%;height:100%;object-fit:cover;object-position:center;" />
       </div>
